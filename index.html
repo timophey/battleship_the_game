@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battleship the game</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="index.css">
+    <script src="./index.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Battleship the game</h1>
+</div>
+    <div class="container b-greeter">
+        <form>
+            <fieldset class="form-group">
+                <div class="form-group row">
+                    <label class="col-lg-2 col-form-label" for="username">Please enter your name</label>
+                    <div class="col-lg-8">
+                        <input class="form-control" id="username" name="username" value="Guest">
+                    </div>
+                    <div class="col-lg-2">
+                        <button type="submit" class="btn btn-primary i-greeter_submit" type="button">Play</button>
+                    </div>
+                </div>
+            </fieldset>
+        </form>
+    </div>
+    <div class="container b-gameplay _d-none_">
+        <div class="row">
+            <div class="col-12 col-lg-6">
+
+                <b class="i-username d-block text-center">You</b>
+                <hr>
+                <div class="progress i-progress_user">
+                    <div class="progress-bar progress-bar-striped" role="progressbar" style="width: 100%" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <hr>
+                <table class="b-field i-field--user" data-who="Computer"></table>
+
+                <table class="b-shiplist i-shiplist-user">
+                    <!-- <tr><td class="b-field_cell b-field_cell--top"></td></tr>
+                    <tr>
+                        <td class="b-field_cell b-field_cell--side b-field_cell--ship_2"></td>
+                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_4" colspan="4" data-for="40"></td>
+                        <td class="b-field_cell b-field_cell--side"></td>
+                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_2" colspan="2" data-for="20"></td>
+                        <td class="b-field_cell b-field_cell--side"></td>
+                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_2" colspan="2" data-for="21"></td>
+                        <td class="b-field_cell b-field_cell--side"></td>
+                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_1" colspan="1" data-for="10"></td>
+                        <td class="b-field_cell b-field_cell--side"></td>
+                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_1" colspan="1" data-for="11"></td>
+                        <td class="b-field_cell b-field_cell--side"></td>
+                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_1" colspan="1" data-for="12"></td>
+                        <td class="b-field_cell b-field_cell--side"></td>
+                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_1" colspan="1" data-for="13"></td>
+                    </tr>
+                    <tr><td class="b-field_cell b-field_cell--top" colspan="11"></td></tr>
+                    <tr>
+                        <td class="b-field_cell b-field_cell--side"></td>
+                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_3" colspan="3" data-for="30"></td>
+                        <td class="b-field_cell b-field_cell--side"></td>
+                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_3" colspan="3" data-for="31"></td>
+                        <td class="b-field_cell b-field_cell--side"></td>
+                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_2" colspan="2" data-for="22"></td>
+                    </tr> -->
+                </table>
+            </div>
+            <div class="col-12 col-lg-6">
+                <b class=" d-block text-center">Computer</b>
+                <hr>
+                <div class="progress i-progress_pc">
+                    <div class="progress-bar progress-bar-striped" role="progressbar" style="width: 100%" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <hr>
+                <table class="b-field i-field--pc" data-who="You"></table>
+                <table class="b-shiplist i-shiplist-pc"></table>
+            </div>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-12 col-lg-6">
+
+            </div>
+            <div class="col-12 col-lg-6">
+            </div>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-12">
+                <p class="lead">
+                    <button class="btn btn-primary i-place">Place ships</button>
+                </p>
+            </div>
+        </div>
+    </div>    
+</body>
+</html>
