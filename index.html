@@ -6,95 +6,153 @@
     <title>Battleship the game</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
     <link rel="stylesheet" href="index.css">
-    <script src="./index.js"></script>
 </head>
 <body>
-<div class="container">
+<div class="container mt-4">
     <h1>Battleship the game</h1>
 </div>
-    <div class="container b-greeter">
-        <form>
-            <fieldset class="form-group">
-                <div class="form-group row">
-                    <label class="col-lg-2 col-form-label" for="username">Please enter your name</label>
-                    <div class="col-lg-8">
-                        <input class="form-control" id="username" name="username" value="Guest">
-                    </div>
-                    <div class="col-lg-2">
-                        <button type="submit" class="btn btn-primary i-greeter_submit" type="button">Play</button>
-                    </div>
+
+<!-- Стартовый экран -->
+<div class="start-screen container">
+    <form id="start-form">
+        <div class="form-group row">
+            <label class="col-lg-3 col-form-label" for="username">Player 1 name</label>
+            <div class="col-lg-6">
+                <input class="form-control" id="username" name="username" value="Captain" required>
+            </div>
+        </div>
+        <div class="form-group row" id="player2-row" style="display: none;">
+            <label class="col-lg-3 col-form-label" for="username2">Player 2 name</label>
+            <div class="col-lg-6">
+                <input class="form-control" id="username2" name="username2" value="Commander">
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-lg-3 col-form-label">Game mode</label>
+            <div class="col-lg-7">
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="gameMode" id="modeHumanHuman" value="humanHuman">
+                    <label class="form-check-label" for="modeHumanHuman">
+                        Human vs Human <small class="text-muted">(both hidden, take turns)</small>
+                    </label>
                 </div>
-            </fieldset>
-        </form>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="gameMode" id="modeHumanNPC" value="humanNPC" checked>
+                    <label class="form-check-label" for="modeHumanNPC">
+                        Human vs NPC <small class="text-muted">(your field visible, computer hidden)</small>
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="gameMode" id="modeNPCPCFog" value="npcNPCFog">
+                    <label class="form-check-label" for="modeNPCPCFog">
+                        NPC vs NPC in a fog <small class="text-muted">(both hidden, auto-play)</small>
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="gameMode" id="modeNPCNPCNoFog" value="npcNPCNoFog">
+                    <label class="form-check-label" for="modeNPCNPCNoFog">
+                        NPC vs NPC (no fog) <small class="text-muted">(both visible, auto-play)</small>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-lg-3 col-form-label">Field size</label>
+            <div class="col-lg-7">
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="fieldSize" id="fieldSize7" value="3">
+                    <label class="form-check-label" for="fieldSize7">
+                        7x7 <small class="text-muted">(max length 3)</small>
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="fieldSize" id="fieldSize10" value="4" checked>
+                    <label class="form-check-label" for="fieldSize10">
+                        10x10 <small class="text-muted">(max length 4)</small>
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="fieldSize" id="fieldSize14" value="5">
+                    <label class="form-check-label" for="fieldSize14">
+                        13x13 <small class="text-muted">(max length 5)</small>
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="fieldSize" id="fieldSize16" value="6">
+                    <label class="form-check-label" for="fieldSize16">
+                        16x16 <small class="text-muted">(max length 6)</small>
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="fieldSize" id="fieldSize21" value="7">
+                    <label class="form-check-label" for="fieldSize21">
+                        21x21 <small class="text-muted">(max length 7)</small>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-lg-9 offset-lg-3">
+                <button type="submit" class="btn btn-primary">Start Game</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Игровое поле (изначально скрыто) -->
+<div class="container b-gameplay d-none">
+    <div class="row">
+        <div class="col-12 col-lg-6">
+            <b class="i-username d-block text-center">You</b>
+            <hr>
+            <div class="progress i-progress_user">
+                <div class="progress-bar progress-bar-striped" role="progressbar" style="width: 100%"></div>
+            </div>
+            <hr>
+            <table class="b-field i-field--user"></table>
+            <table class="b-shiplist i-shiplist-user"></table>
+        </div>
+        <div class="col-12 col-lg-6">
+            <b class="i-computername d-block text-center">Computer</b>
+            <hr>
+            <div class="progress i-progress_pc">
+                <div class="progress-bar progress-bar-striped" role="progressbar" style="width: 100%"></div>
+            </div>
+            <hr>
+            <table class="b-field i-field--pc"></table>
+            <table class="b-shiplist i-shiplist-pc"></table>
+        </div>
     </div>
-    <div class="container b-gameplay _d-none_">
-        <div class="row">
-            <div class="col-12 col-lg-6">
-
-                <b class="i-username d-block text-center">You</b>
-                <hr>
-                <div class="progress i-progress_user">
-                    <div class="progress-bar progress-bar-striped" role="progressbar" style="width: 100%" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-                <hr>
-                <table class="b-field i-field--user" data-who="Computer"></table>
-
-                <table class="b-shiplist i-shiplist-user">
-                    <!-- <tr><td class="b-field_cell b-field_cell--top"></td></tr>
-                    <tr>
-                        <td class="b-field_cell b-field_cell--side b-field_cell--ship_2"></td>
-                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_4" colspan="4" data-for="40"></td>
-                        <td class="b-field_cell b-field_cell--side"></td>
-                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_2" colspan="2" data-for="20"></td>
-                        <td class="b-field_cell b-field_cell--side"></td>
-                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_2" colspan="2" data-for="21"></td>
-                        <td class="b-field_cell b-field_cell--side"></td>
-                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_1" colspan="1" data-for="10"></td>
-                        <td class="b-field_cell b-field_cell--side"></td>
-                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_1" colspan="1" data-for="11"></td>
-                        <td class="b-field_cell b-field_cell--side"></td>
-                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_1" colspan="1" data-for="12"></td>
-                        <td class="b-field_cell b-field_cell--side"></td>
-                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_1" colspan="1" data-for="13"></td>
-                    </tr>
-                    <tr><td class="b-field_cell b-field_cell--top" colspan="11"></td></tr>
-                    <tr>
-                        <td class="b-field_cell b-field_cell--side"></td>
-                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_3" colspan="3" data-for="30"></td>
-                        <td class="b-field_cell b-field_cell--side"></td>
-                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_3" colspan="3" data-for="31"></td>
-                        <td class="b-field_cell b-field_cell--side"></td>
-                        <td class="b-field_cell b-field_cell--ship b-field_cell--ship_2" colspan="2" data-for="22"></td>
-                    </tr> -->
-                </table>
-            </div>
-            <div class="col-12 col-lg-6">
-                <b class=" d-block text-center">Computer</b>
-                <hr>
-                <div class="progress i-progress_pc">
-                    <div class="progress-bar progress-bar-striped" role="progressbar" style="width: 100%" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-                <hr>
-                <table class="b-field i-field--pc" data-who="You"></table>
-                <table class="b-shiplist i-shiplist-pc"></table>
-            </div>
+    <hr>
+    <div class="row">
+        <div class="col-12 text-center">
+            <button class="btn btn-secondary i-place d-none">Place ships</button>
+            <button class="btn btn-danger i-reset ml-2">Restart current game</button>
+            <button class="btn btn-danger i-drop ml-2">Reset game</button>
         </div>
-        <hr>
-        <div class="row">
-            <div class="col-12 col-lg-6">
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-12 text-center">
+            <div class="alert alert-info i-turn-indicator" role="alert">Waiting for start...</div>
+        </div>
+    </div>
+</div>
 
-            </div>
-            <div class="col-12 col-lg-6">
-            </div>
-        </div>
-        <hr>
-        <div class="row">
-            <div class="col-12">
-                <p class="lead">
-                    <button class="btn btn-primary i-place">Place ships</button>
-                </p>
-            </div>
-        </div>
-    </div>    
+<script src="./index.js"></script>
+<script>
+    // Показываем/скрываем поле для второго игрока
+    const modeRadios = document.querySelectorAll('input[name="gameMode"]');
+    const player2Row = document.getElementById('player2-row');
+    function togglePlayer2Field() {
+        const selected = document.querySelector('input[name="gameMode"]:checked').value;
+        player2Row.style.display = (selected === 'humanHuman') ? 'flex' : 'none';
+    }
+    modeRadios.forEach(radio => radio.addEventListener('change', togglePlayer2Field));
+    togglePlayer2Field();
+</script>
 </body>
 </html>

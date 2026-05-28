@@ -1,3 +1,6 @@
+.b-gameplay{
+  --cell-size: 10mm;
+}
 .b-field {
   background: #FFFFFF;
   margin: 0 auto;
@@ -12,12 +15,13 @@
   position: relative;
 }
 .b-field_cell {
-  width: 10mm;
-  height: 10mm;
+  
   border: 1px solid #005cbf;
   position: relative;
   text-align: center;
-  line-height: 10mm;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  line-height: var(--cell-size);
 }
 .b-field_cell--side {
   font-weight: bold;
@@ -87,21 +91,36 @@
 .b-shiplist .b-field_cell {
   width: 5mm;
   height: 5mm;
+  width: calc(var(--cell-size) * 0.5);
+  height: calc(var(--cell-size) * 0.5);
 }
 .b-shiplist .b-field_cell--ship {
   background-color: #5E8CBD;
 }
+.b-shiplist .b-field_cell--ship_6 {
+  width: calc(var(--cell-size) * 3.5);
+}
+.b-shiplist .b-field_cell--ship_6 {
+  width: calc(var(--cell-size) * 3);
+}
+.b-shiplist .b-field_cell--ship_5 {
+  width: calc(var(--cell-size) * 2.5);
+}
 .b-shiplist .b-field_cell--ship_4 {
   width: 20mm;
+  width: calc(var(--cell-size) * 2);
 }
 .b-shiplist .b-field_cell--ship_3 {
   width: 15mm;
+  width: calc(var(--cell-size) * 1.5);
 }
 .b-shiplist .b-field_cell--ship_2 {
   width: 10mm;
+  width: calc(var(--cell-size) * 1);
 }
 .b-shiplist .b-field_cell--ship_1 {
   width: 5mm;
+  width: calc(var(--cell-size) * 0.5);
 }
 .b-shiplist .b-field_cell--btoom, .b-shiplist [data-btoom="1"] {
   background-color: #bd8e5e;
@@ -128,6 +147,81 @@
 
 .b-field .btoomCross {
   animation: 1s ease 0s btoomCross;
+}
+
+.b-field[data-enabled="0"] .b-field_cell {
+  cursor: not-allowed;
+  /* pointer-events: none; */
+}
+.b-field[data-enabled="1"] .b-field_cell {
+  cursor: cell;
+}
+.b-field[data-enabled="1"] .b-field_cell--available:hover {
+  background-color: antiquewhite;
+}
+
+.start-screen {
+    margin-top: 2rem;
+    padding: 2rem;
+    background: #f8f9fa;
+    border-radius: 1rem;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+/* .d-none {
+    display: none !important;
+} */
+.i-turn-indicator {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.b-gameplay[data-mode="humanNPC"] .i-field--user[data-enabled="1"] .b-field_cell {
+  pointer-events: none;
+}
+
+/* Large b-gameplay adaptives */
+@media (min-width: 320px) {
+  .b-gameplay[data-size="6"]{
+    /* --cell-size: 13px; */
+    --cell-size: 5vw;
+    font-size: calc(var(--cell-size) * 0.5);
+  }
+}
+@media (min-width: 576px) {
+  .b-gameplay[data-size="6"]{
+    --cell-size: 30px;
+  }
+}
+@media (min-width: 768px) {
+  .b-gameplay[data-size="6"]{
+    --cell-size: 36px;
+  }
+}
+@media (min-width: 992px) {
+  .b-gameplay[data-size="6"]{
+    --cell-size: 26px;
+  }
+  .b-gameplay[data-size="7"]{
+    --cell-size: 26px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .b-gameplay[data-size="6"]{
+    --cell-size: 32px;
+  }
+  .b-gameplay[data-size="7"]{
+    max-width: 1400px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .b-gameplay[data-size="6"]{
+    max-width: 1400px;
+  }
+  .b-gameplay[data-size="7"]{
+    max-width: 1400px;
+  }
 }
 
 @keyframes btoomCross {
